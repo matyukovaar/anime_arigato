@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кошка-девочка ИИ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .cat-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .cat-emoji {
+            font-size: 80px;
+            text-align: center;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #ff6b6b;
+            color: white;
+        }
+        button:hover {
+            background: #ff5252;
+        }
+        #message {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            min-height: 50px;
+        }
+        .stats {
+            margin-top: 20px;
+        }
+        .stat-bar {
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+        .stat-fill {
+            height: 100%;
+            background: #4caf50;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="cat-container">
+        <div class="cat-emoji">🐱</div>
+        <h2 id="catName">Мурка</h2>
+        
+        <div class="stats">
+            <div>Энергия: <span id="energyVal">100</span>%</div>
+            <div class="stat-bar"><div id="energyBar" class="stat-fill" style="width: 100%"></div></div>
+            
+            <div>Голод: <span id="hungerVal">0</span>%</div>
+            <div class="stat-bar"><div id="hungerBar" class="stat-fill" style="width: 0%"></div></div>
+            
+            <div>Привязанность: <span id="affectionVal">50</span>%</div>
+            <div class="stat-bar"><div id="affectionBar" class="stat-fill" style="width: 50%"></div></div>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button onclick="cat.feed()">🍖 Кормить</button>
+            <button onclick="cat.play()">🎾 Играть</button>
+            <button onclick="cat.sleep()">💤 Спать</button>
+            <button onclick="cat.pet()">💕 Гладить</button>
+        </div>
+        
+        <div id="message">Мяу! Привет!</div>
+    </div>
+
+    <script>
+        class CatGirlAI {
+            constructor(name) {
+                this.name = name;
+                this.energy = 100;
+                this.hunger = 0;
+                this.affection = 50;
+            }
+
+            feed() {
+                this.hunger = Math.max(0, this.hunger - 30);
+                this.energy = Math.min(100, this.energy + 10);
+                this.affection = Math.min(100, this.affection + 5);
+                this.updateUI(`${this.name}: Мур-мур! Спасибо за еду! 😻`);
+            }
+
+            play() {
+                if (this.energy < 20) {
+                    this.updateUI(`${this.name}: Мяя... устала... 😿`);
+                    return;
+                }
+                this.energy -= 20;
+                this.affection = Math.min(100, this.affection + 10);
+                this.hunger += 15;
+                this.updateUI(`${this.name}: Ура! Играем! 🎾`);
+            }
+
+            sleep() {
+                this.energy = Math.min(100, this.energy + 50);
+                this.hunger += 10;
+                this.updateUI(`${this.name}: Zzz... 💤`);
+            }
+
+            pet() {
+                this.affection = Math.min(100, this.affection + 15);
+                this.updateUI(`${this.name}: Мур-мур-мур... 😽`);
+            }
+
+            updateUI(message) {
+                document.getElementById('message').textContent = message;
+                document.getElementById('energyVal').textContent = this.energy;
+                document.getElementById('energyBar').style.width = this.energy + '%';
+                document.getElementById('hungerVal').textContent = this.hunger;
+                document.getElementById('hungerBar').style.width = this.hunger + '%';
+                document.getElementById('affectionVal').textContent = this.affection;
+                document.getElementById('affectionBar').style.width = this.affection + '%';
+            }
+        }
+
+        const cat = new CatGirlAI('Мурка');
+        cat.updateUI('Мяу! Привет!');
+
+        // Автоматическое изменение состояния
+        setInterval(() => {
+            cat.hunger = Math.min(100, cat.hunger + 2);
+            cat.energy = Math.max(0, cat.energy - 1);
+            cat.updateUI(cat.hunger > 70 ? 'Мяяяу! Хочу есть!' : 'Мяу?');
+        }, 5000);
+    </script>
+</body>
+</html>
